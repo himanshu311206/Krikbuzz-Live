@@ -1,0 +1,2 @@
+import { Ball } from '../models/index.js';
+export function configureSockets(io){io.on('connection',async socket=>{const {matchId='demo',since='0'}=socket.handshake.query;const room=`match:${String(matchId)}`;const last=Math.max(0,Number(since)||0);socket.join(room);try{const replay=await Ball.find({matchId:String(matchId),seq:{$gt:last}}).sort({seq:1}).lean();for(const b of replay)socket.emit('match:event',{type:'ball',...b});}catch{socket.emit('match:error',{message:'Unable to replay match events'});}});}
