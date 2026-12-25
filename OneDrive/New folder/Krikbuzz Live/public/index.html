@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Krikbuzz Live</title>
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    [hidden]{display:none!important}
+    .score-table{border-collapse:collapse;min-width:680px;width:100%;font-size:13px;text-align:left}
+    .score-table th,.score-table td{padding:10px 12px;border-top:1px solid #ffffff18;white-space:nowrap}
+    .score-table thead th{font-size:11px;color:#b9c9dc;text-transform:uppercase}
+    .score-table tbody th,.score-table tfoot th{text-align:left}
+    .table-scroll{overflow-x:auto}
+    .table-title{margin-top:18px;margin-bottom:4px;color:#2addff;font-size:12px;font-weight:800}
+    .chart-bars{height:180px;display:flex;align-items:end;gap:28px;padding:25px 22px 0;border-bottom:1px solid #284366}
+    .chart-bars div{height:100%;flex:1;display:flex;align-items:center;justify-content:end;flex-direction:column;gap:7px}
+    .chart-bars i{width:100%;max-width:88px;background:linear-gradient(#2addff,#287cff);border-radius:6px 6px 0 0}
+    .chart-bars b{font-size:12px}
+    .chart-labels{display:flex;justify-content:space-around;color:#b9c9dc;font-size:12px;padding-top:12px}
+    .chart-data{margin:12px 0 0;padding-left:20px;color:#c9d8e6;font-size:13px}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
+  <header>
+    <a class="brand" href="#home">KRIK<span>BUZZ</span><b>LIVE</b></a>
+    <nav aria-label="Main navigation">
+      <a href="#home">Live Scores</a><a href="#schedule">Schedule</a><a href="#news">News</a><a href="#series">Series</a><a href="#teams">Teams</a>
+    </nav>
+    <div id="connection" aria-label="Connection status" role="status">● Ready</div>
+    <button id="loginButton" type="button">Sign in</button>
+  </header>
+  <main id="mainContent" tabindex="-1">
+    <div id="appStatus" class="app-status" role="status" aria-live="polite">Loading matches...</div>
+    <p id="liveAnnouncement" class="visually-hidden" aria-live="polite" aria-atomic="true"></p>
+    <section id="homePage">
+      <div class="headline">
+        <div><p class="eyebrow">CRICKET, LIVE</p><h1>Follow every ball.</h1><p>Live scores, sharp commentary and the moments that change a match.</p></div>
+        <a class="watch-demo" href="#match/demo">Open live demo <span aria-hidden="true">→</span></a>
+      </div>
+      <section class="match-section">
+        <div class="section-title">
+          <h2>Matches</h2>
+          <div class="filters" role="group" aria-label="Filter matches">
+            <button class="filter active" data-filter="ALL" aria-pressed="true">All</button>
+            <button class="filter" data-filter="LIVE" aria-pressed="false">Live</button>
+            <button class="filter" data-filter="UPCOMING" aria-pressed="false">Upcoming</button>
+            <button class="filter" data-filter="FINISHED" aria-pressed="false">Finished</button>
+          </div>
+        </div>
+        <div id="matchCards" class="match-cards"></div>
+      </section>
+      <section class="home-grid">
+        <article class="news-panel"><p class="eyebrow">LATEST FROM THE CREASE</p><h2>India name a bold squad for the season ahead</h2><p>A new era begins as the team prepares for a packed calendar of international cricket.</p><a href="#match/demo">Watch the live match centre →</a></article>
+        <aside class="quick-panel"><h2>Quick access</h2><a href="#match/demo">● Live scores</a><a href="#schedule">▣ Upcoming fixtures</a><a href="#home">◇ India - Men</a></aside>
+      </section>
+    </section>
+    <section id="infoPage" class="info-page" hidden>
+      <button class="back" type="button" onclick="location.hash='#home'">← Back to live scores</button>
+      <p id="infoEyebrow" class="eyebrow"></p>
+      <h1 id="infoTitle" tabindex="-1"></h1>
+      <div id="infoContent" class="info-grid"></div>
+    </section>
+    <section id="matchPage" hidden>
+      <button id="backButton" class="back" type="button">← All matches</button>
+      <section class="match-hero"><div><p id="matchStatus" class="eyebrow">LIVE · T20</p><h1 id="matchTitle" tabindex="-1">India <small>vs</small> Australia</h1><p id="venue">Krikbuzz Arena</p></div><span class="live-pill">LIVE</span></section>
+      <section class="scorecard" aria-label="Live match score">
+        <div class="team" id="battingTeam">INDIA <span id="inningsLabel">1st innings</span></div>
+        <div class="score"><strong id="runs">0</strong><b>/</b><strong id="wickets">0</strong><small id="overs">0.0 OVERS</small></div>
+        <div class="rate">CRR <strong id="rr">0.00</strong></div>
+        <div class="batters"><span>STRIKER</span><b id="striker">R. Sharma <small id="strikerStats">0 (0)</small></b><span>NON-STRIKER</span><b id="nonStriker">S. Gill <small id="nonStrikerStats">0 (0)</small></b></div>
+        <div class="last-ball"><span>LAST BALL</span><b id="lastBall">-</b></div>
+      </section>
+      <div class="recent-strip"><span class="recent-label">Recent:</span><div id="recentBalls" class="recent-balls" role="list" aria-label="Most recent deliveries"><span class="recent-empty">—</span></div></div>
+      <section id="inningsSummaryPanel" class="panel innings-summary" hidden><div class="panel-title"><h2>Innings highlights</h2></div><div id="inningsSummaryList"></div></section>
+      <div class="tabs" role="group" aria-label="Match views">
+        <button class="active" data-tab="feed" aria-pressed="true">Feed</button>
+        <button data-tab="scorecard" aria-pressed="false">Scorecard</button>
+        <button data-tab="charts" aria-pressed="false">Charts</button>
+      </div>
+      <div class="grid" role="region" aria-label="Live ball-by-ball feed">
+        <section class="panel feed"><div class="panel-title"><h2>Ball by ball</h2><span id="ballCount">Waiting for first ball</span></div><div id="feed" class="feed-list"><p class="empty">The live simulator is warming up...</p></div></section>
+        <aside class="side-stack">
+          <section class="panel prediction"><div class="panel-title"><h2>Predict the next over</h2><span>Win points</span></div><p>How many runs will the batting team score?</p><div class="bucket-row"><button type="button" data-bucket="0-5">0-5</button><button type="button" data-bucket="6-10">6-10</button><button type="button" data-bucket="11+">11+</button></div><small id="predictionStatus" role="status" aria-live="polite">Sign in to make a prediction.</small></section>
+          <section class="panel"><div class="panel-title"><h2>Leaderboard</h2><span>Points</span></div><ol id="leaderboard" class="leaderboard"><li class="empty">Be the first predictor.</li></ol></section>
+        </aside>
+      </div>
+      <div class="grid lower">
+        <section class="panel chat"><div class="panel-title"><h2>Fan chat</h2><span>Moderated</span></div><div id="messages" class="messages" role="log" aria-label="Fan chat messages" aria-live="off"><p class="empty">Sign in and cheer your team on.</p></div><form id="chatForm"><label class="visually-hidden" for="chatText">Chat message</label><input id="chatText" maxlength="300" autocomplete="off" required placeholder="Say something respectful..."><button type="submit">Send</button></form><p id="chatStatus" class="form-status" role="status" aria-live="polite"></p></section>
+        <section class="panel ask"><p class="eyebrow">ASK THE MATCH</p><h2>What do you want to know?</h2><p>Answers use only the stored match data.</p><form id="askForm"><label class="visually-hidden" for="question">Question about the match</label><input id="question" required placeholder="Who is the top scorer?"><button type="submit">Ask</button></form><div id="answer" class="answer" role="status" aria-live="polite" hidden></div></section>
+      </div>
+      <section id="scorecardView" class="panel detail-view" hidden><div class="panel-title"><h2>Scorecard</h2><span id="scorecardMeta"></span></div><div class="table-title">Batting</div><div id="battingTable"></div><div class="table-title">Bowling</div><div id="bowlingTable"></div></section>
+      <section id="chartsView" class="panel detail-view" hidden><div class="panel-title"><h2>Current score scale</h2><span>Illustrative fractions of the total, not phase scoring</span></div><div id="chartBars" class="chart-bars" aria-hidden="true"></div><div id="chartLabels" class="chart-labels" aria-hidden="true"></div><ul id="chartData" class="chart-data" aria-label="Text values for the current score scale"></ul></section>
+    </section>
+  </main>
+  <dialog id="authDialog" aria-labelledby="authTitle" aria-describedby="authHint">
+    <button class="close" type="button" aria-label="Close sign in">×</button>
+    <h2 id="authTitle">Join the crowd</h2>
+    <p id="authHint">Sign in or create your fan account.</p>
+    <p id="authError" class="form-status error" role="alert" hidden></p>
+    <form id="authForm" class="authForm">
+      <label id="nameLabel" class="visually-hidden" for="name" hidden>Your name</label>
+      <input id="name" name="name" autocomplete="name" placeholder="Your name" hidden>
+      <label class="visually-hidden" for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" required placeholder="Email">
+      <label class="visually-hidden" for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required minlength="6" placeholder="Password (6+ characters)">
+      <button type="submit">Continue</button>
+    </form>
+    <button id="modeButton" class="text-button" type="button">New here? Create an account</button>
+  </dialog>
+  <script src="/app.js"></script>
+</body>
+</html>
